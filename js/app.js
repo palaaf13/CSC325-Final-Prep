@@ -24,6 +24,15 @@
     }
     return result;
   }
+  function shuffleQuestionChoices(question) {
+    const choices = shuffled(question.choices);
+    const correctChoice = question.choices[question.answer];
+    return {
+      ...question,
+      choices,
+      answer: choices.indexOf(correctChoice)
+    };
+  }
   function showView(id) {
     document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === id));
     document.querySelectorAll("nav [data-view]").forEach((button) => button.classList.toggle("current", button.dataset.view === id));
@@ -84,7 +93,9 @@
     const pool = chosenModule === "all" ? questions : questions.filter((question) => question.module === Number(chosenModule));
     if (!pool.length) return;
     const requested = chosenQuantity === "all" ? pool.length : Number(chosenQuantity);
-    session = shuffled(pool).slice(0, Math.min(requested, pool.length));
+    session = shuffled(pool)
+      .slice(0, Math.min(requested, pool.length))
+      .map(shuffleQuestionChoices);
     answers = Array(session.length).fill(null);
     questionIndex = 0;
     resultRecorded = false;
