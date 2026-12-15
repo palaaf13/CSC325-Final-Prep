@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="A focused study companion for the CSC325 final exam.">
+  <title>CSC325 Final Exam Prep</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#dashboard" data-view="dashboard" aria-label="CSC325 Final Exam Prep home">CSC<span>325</span><small>FINAL EXAM PREP</small></a>
+    <nav aria-label="Main navigation">
+      <button data-view="dashboard" class="current">Dashboard</button>
+      <button data-view="practice">Practice test</button>
+      <button data-view="flashcards">Flashcards</button>
+      <button data-view="modules">Modules</button>
+    </nav>
+  </header>
+  <main>
+    <section id="dashboard" class="view active" aria-labelledby="dashboard-title">
+      <p class="eyebrow">YOUR FINAL EXAM, WITH A PLAN</p>
+      <h1 id="dashboard-title">CSC325 Final Exam Prep</h1>
+      <p>Build confidence one focused session at a time.</p>
+      <article class="hero">
+        <div>
+          <p class="eyebrow">READY WHEN YOU ARE</p>
+          <h2>Make your next study session count.</h2>
+          <p>Practice with a targeted quiz or work through the questions currently in your bank.</p>
+          <button class="primary" data-action="start-practice">Start practice →</button>
+          <button data-action="start-exam">Review all questions ↗</button>
+          <p class="note">Starter content: 8 sample questions and 8 sample cards. Replace with verified course material before relying on exam scores.</p>
+        </div>
+        <b class="hero-mark" aria-hidden="true">325</b>
+      </article>
+      <div class="grid">
+        <article class="card">
+          <p class="eyebrow">QUICK REVIEW</p><h2>Flashcards</h2>
+          <p>Refresh key ideas in a few minutes.</p>
+          <button data-view="flashcards">Open flashcards →</button>
+        </article>
+        <article class="card">
+          <p class="eyebrow">STUDY BY TOPIC</p><h2>Browse modules</h2>
+          <div id="dashboard-modules"></div>
+          <button data-view="modules">View all modules →</button>
+        </article>
+        <article class="card progress">
+          <p class="eyebrow">YOUR MOMENTUM</p>
+          <h2>Study progress <button class="link" data-action="reset-progress">Reset</button></h2>
+          <div class="stats">
+            <div><strong id="tests-completed">0</strong><small>Tests completed</small></div>
+            <div><strong id="best-score">—</strong><small>Best score</small></div>
+            <div><strong id="cards-reviewed">0</strong><small>Cards reviewed</small></div>
+          </div>
+          <div class="track" role="progressbar" aria-label="Study momentum" aria-valuemin="0" aria-valuemax="100"><i id="progress-bar"></i></div>
+          <small id="progress-label">Ready to begin</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" class="view" aria-labelledby="practice-title">
+      <button class="back" data-view="dashboard">← Dashboard</button>
+      <p class="eyebrow">PRACTICE MODE</p><h1 id="practice-title">Practice test</h1>
+      <p>Pick your focus and take it one question at a time.</p>
+      <article id="test-setup" class="card setup">
+        <label>Choose a module<select id="module-select"><option value="all">All modules</option></select></label>
+        <label>Question quantity<select id="quantity-select"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="30">30 questions</option><option value="40">40 questions</option><option value="70">70 questions</option><option value="all">All available</option></select></label>
+        <p id="available-count" class="note">Starter question bank · 8 questions available</p>
+        <button class="primary" data-action="begin-test">Begin practice →</button>
+      </article>
+      <article id="test-play" class="card hidden" aria-live="polite">
+        <div class="spread"><span class="eyebrow" id="test-module"></span><span id="question-count"></span></div>
+        <div class="track"><i id="test-progress"></i></div>
+        <p id="question-number" class="eyebrow"></p><h2 id="question-text"></h2>
+        <div id="answer-list"></div>
+        <div class="spread"><button data-action="previous-question">← Previous</button><button class="primary" data-action="next-question">Next →</button></div>
+        <button class="submit hidden" data-action="submit-test">Submit test</button>
+      </article>
+      <article id="test-results" class="card hidden" aria-live="polite">
+        <p class="eyebrow">SESSION COMPLETE</p><h2>Your results</h2>
+        <div class="result"><strong id="result-score"></strong><b id="result-percent"></b></div>
+        <p id="result-message"></p><div id="result-review"></div>
+        <button class="primary" data-action="retake-test">New practice session ↻</button>
+        <button data-view="dashboard">Dashboard</button>
+      </article>
+    </section>
+
+    <section id="flashcards" class="view" aria-labelledby="flashcards-title">
+      <button class="back" data-view="dashboard">← Dashboard</button>
+      <p class="eyebrow">QUICK REVIEW</p><h1 id="flashcards-title">Flashcards</h1>
+      <p>Try to recall the idea, then flip the card to check yourself.</p>
+      <label>Filter by module<select id="flash-module"><option value="all">All modules</option></select></label>
+      <button data-action="shuffle-cards">⤨ Shuffle</button>
+      <button id="flashcard" class="flashcard" data-action="flip-card" aria-label="Flip flashcard">
+        <span class="eyebrow" id="flash-module-label"></span><strong id="flash-term"></strong>
+        <small id="flash-hint">Tap to reveal definition ↗</small><span id="flash-definition" class="hidden"></span>
+      </button>
+      <div class="spread"><button data-action="previous-card">← Previous</button><span id="flash-count"></span><button data-action="next-card">Next →</button></div>
+      <p class="note">Starter flashcards are temporary review content.</p>
+    </section>
+
+    <section id="modules" class="view" aria-labelledby="modules-title">
+      <button class="back" data-view="dashboard">← Dashboard</button>
+      <p class="eyebrow">COURSE MAP</p><h1 id="modules-title">Browse modules</h1>
+      <div id="module-grid" class="grid module-grid"></div>
+    </section>
+  </main>
+  <noscript><p>This study app needs JavaScript enabled to run practice sessions and flashcards.</p></noscript>
+  <script src="js/questions.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
