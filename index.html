@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#F5F7FA">
   <meta name="description" content="A focused study companion for the CSC325 final exam.">
   <title>CSC325 Final Exam Prep</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,7 +31,7 @@
           <p>Practice with a targeted quiz or work through the questions currently in your bank.</p>
           <button class="primary" data-action="start-practice">Start practice →</button>
           <button data-action="start-exam">Review all questions ↗</button>
-          <p class="note">Starter content: 8 sample questions and 8 sample cards. Replace with verified course material before relying on exam scores.</p>
+          <p class="note">Study with immediate feedback or take an exam without hints. The course question bank includes 70 items.</p>
         </div>
         <b class="hero-mark" aria-hidden="true">325</b>
       </article>
@@ -61,27 +62,35 @@
 
     <section id="practice" class="view" aria-labelledby="practice-title">
       <button class="back" data-view="dashboard">← Dashboard</button>
-      <p class="eyebrow">PRACTICE MODE</p><h1 id="practice-title">Practice test</h1>
-      <p>Pick your focus and take it one question at a time.</p>
-      <article id="test-setup" class="card setup">
+      <p class="eyebrow">PRACTICE MODES</p><h1 id="practice-title">Practice test</h1>
+      <p>Choose a study session or a traditional exam.</p>
+      <article id="mode-picker" class="mode-grid">
+        <button class="mode-card" data-mode-choice="study"><span class="eyebrow">LEARN AS YOU GO</span><strong>Study Mode</strong><span>Get immediate feedback, the correct answer, and explanations after each response.</span><i>Choose Study Mode →</i></button>
+        <button class="mode-card" data-mode-choice="exam"><span class="eyebrow">SIMULATE THE EXAM</span><strong>Exam Mode</strong><span>Answer without hints, move between questions, then submit to see your score and review.</span><i>Choose Exam Mode →</i></button>
+      </article>
+      <article id="test-setup" class="card setup hidden">
+        <div class="setup-heading"><button class="text-button" data-action="change-mode">← Change mode</button><p id="selected-mode" class="eyebrow"></p></div>
         <label>Choose a module<select id="module-select"><option value="all">All modules</option></select></label>
         <label>Question quantity<select id="quantity-select"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="30">30 questions</option><option value="40">40 questions</option><option value="70">70 questions</option><option value="all">All available</option></select></label>
-        <p id="available-count" class="note">Starter question bank · 8 questions available</p>
-        <button class="primary" data-action="begin-test">Begin practice →</button>
+        <p id="available-count" class="note">70 course questions available</p>
+        <button class="primary" data-action="begin-test">Begin session →</button>
       </article>
       <article id="test-play" class="card hidden" aria-live="polite">
         <div class="spread"><span class="eyebrow" id="test-module"></span><span id="question-count"></span></div>
         <div class="track"><i id="test-progress"></i></div>
         <p id="question-number" class="eyebrow"></p><h2 id="question-text"></h2>
         <div id="answer-list"></div>
-        <div class="spread"><button data-action="previous-question">← Previous</button><button class="primary" data-action="next-question">Next →</button></div>
-        <button class="submit hidden" data-action="submit-test">Submit test</button>
+        <div id="study-feedback" class="feedback hidden" aria-live="polite"></div>
+        <div class="quiz-controls"><button data-action="previous-question">← Previous</button><button class="primary" data-action="next-question">Next →</button><button class="submit hidden" data-action="submit-test">Submit exam</button></div>
       </article>
       <article id="test-results" class="card hidden" aria-live="polite">
         <p class="eyebrow">SESSION COMPLETE</p><h2>Your results</h2>
         <div class="result"><strong id="result-score"></strong><b id="result-percent"></b></div>
-        <p id="result-message"></p><div id="result-review"></div>
-        <button class="primary" data-action="retake-test">New practice session ↻</button>
+        <p id="result-message"></p>
+        <div class="review-heading"><h3>Answer review</h3><button id="review-toggle" data-action="toggle-incorrect">Show incorrect only</button></div>
+        <div id="result-review"></div>
+        <button class="primary" data-action="retake-test">Retake with shuffled questions ↻</button>
+        <button data-action="review-responses">Review responses</button>
         <button data-view="dashboard">Dashboard</button>
       </article>
     </section>
@@ -106,6 +115,13 @@
       <div id="module-grid" class="grid module-grid"></div>
     </section>
   </main>
+  <dialog id="submit-dialog" aria-labelledby="submit-dialog-title">
+    <form method="dialog">
+      <p class="eyebrow">FINISH EXAM</p><h2 id="submit-dialog-title">Submit your answers?</h2>
+      <p id="submit-dialog-message"></p>
+      <div class="dialog-actions"><button value="cancel">Keep working</button><button class="primary" value="submit" data-action="confirm-submit">Submit exam</button></div>
+    </form>
+  </dialog>
   <noscript><p>This study app needs JavaScript enabled to run practice sessions and flashcards.</p></noscript>
   <script src="js/questions.js"></script>
   <script src="js/progress.js"></script>
